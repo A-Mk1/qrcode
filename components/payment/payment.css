@@ -1,0 +1,147 @@
+/* تنسيق صفحة الدفع (مُولَّد من base.css و customer.css و admin.css بعد عزل المحددات داخل .mp / .mp-c / .mp-a حتى لا يتأثر بقية الموقع) */
+/* أساسيات مشتركة بين صفحة العميل ولوحة التحكم: المتغيرات والألوان والحركات */
+.mp{--bg:#fbfcff;--card:#fff;--ink:#2b3190;--mute:#7a8099;--line:#dfe4f3;--soft:#eef1fb;--accent:#f28c28;--pink:#e6148c;--shadow:0 8px 24px rgba(43,49,144,.08);
+--pop:cubic-bezier(.3,1.4,.5,1);--out:cubic-bezier(.2,1,.3,1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.mp,  .mp *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.mp{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Tajawal",Tahoma,Arial,sans-serif}
+.mp button,.mp input{font:inherit;color:inherit}
+.mp :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.mp .lg{flex:none;width:76px;height:76px;display:grid;place-items:center;overflow:hidden;border-radius:18px;background:var(--c);color:#fff;font-size:34px;font-weight:800;transition:transform .4s}
+.mp .lg.im{background:transparent}.mp .lg img{width:100%;height:100%;object-fit:contain}
+@keyframes mp-pop{from{opacity:0;transform:scale(.75) rotate(-5deg)}to{opacity:1;transform:none}}
+@keyframes mp-rise{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mp,  .mp *{animation:none!important;transition:none!important}}
+
+/* تنسيق صفحة العميل (payment.html) */
+.mp-c .deco{position:fixed;top:-110px;left:-110px;width:230px;height:230px;border-radius:50%;background:var(--accent);pointer-events:none}
+.mp-c .deco::after{content:"";position:absolute;inset:0;transform:translate(-14px,-14px);border-radius:50%;background:var(--ink);opacity:.95;clip-path:inset(0 0 55% 0)}
+/* تخطيط ثابت: الرأس والتذييل لا يتحركان، والتمرير داخل .scroller فقط */
+.mp-c{overflow:hidden}
+.mp-c .page{position:relative;display:flex;flex-direction:column;max-width:480px;margin:0 auto;padding:12px 16px 0;text-align:center;
+  height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.mp-c .top{flex:none}
+.mp-c .scroller::-webkit-scrollbar{display:none}
+.mp-c .scroller{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:8px 16px 14px;
+  -webkit-mask-image:linear-gradient(transparent,#000 8px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 8px,#000 calc(100% - 14px),transparent)}
+.mp-c .logo-main{display:block;height:clamp(52px,11vh,92px);width:auto;max-width:92%;object-fit:contain;margin:0 auto 6px;animation:mp-pop .8s var(--pop) both}
+.mp-c .title{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 2px}
+.mp-c .title h1{margin:0;font-size:clamp(19px,3.3vh,25px);font-weight:800}
+.mp-c .title svg{width:20px;height:20px;stroke:var(--accent);stroke-width:4;stroke-linecap:round;fill:none}
+.mp-c .sub{margin:0 0 10px;font-size:clamp(13px,2.2vh,16px);font-weight:800}
+.mp-c .branch{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:6px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);animation:mp-rise .6s .1s both}
+.mp-c .branch .fld{flex:1;text-align:start}
+.mp-c .branch small{display:block;margin-bottom:4px;font-weight:800;font-size:14px}
+.mp-c .branch .nm{color:var(--accent);padding:8px 16px;background:var(--soft);border-radius:16px;font-size:20px;font-weight:800}
+.mp-c .branch svg{flex:none;width:30px;height:30px;fill:var(--ink)}
+.mp-c .branch .sep{width:1px;align-self:stretch;background:var(--line)}
+.mp-c .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mp-c .wallet{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:10px 6px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);transition:transform .25s var(--pop),border-color .2s;animation:mp-rise .6s both}
+.mp-c .wallet:hover{transform:translateY(-4px);border-color:var(--c)}
+.mp-c .wallet:active{transform:scale(.93)}
+.mp-c .wallet b{font-size:15px;font-weight:800}
+.mp-c .wallet .lg{width:54px;height:54px;font-size:24px;border-radius:15px}
+.mp-c .wallet:hover .lg{transform:rotate(-6deg) scale(1.08)}
+.mp-c .empty{grid-column:1/-1;color:var(--mute);padding:30px 0}
+.mp-c .ov{position:fixed;inset:0;z-index:20;background:rgba(10,15,30,.55);opacity:0;pointer-events:none;transition:opacity .3s}.mp-c .ov.on{opacity:1;pointer-events:auto}
+.mp-c .sheet{position:fixed;inset:auto 0 0 0;z-index:21;max-width:560px;margin:0 auto;overflow:hidden;background:var(--card);border-radius:28px 28px 0 0;text-align:start;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);visibility:hidden;transition:transform .45s var(--out),visibility 0s .45s}
+.mp-c .sheet.on{transform:none;visibility:visible;transition:transform .45s var(--out)}
+.mp-c .sh-head{display:flex;align-items:center;gap:14px;padding:22px;background:var(--c,var(--ink));color:#fff}
+.mp-c .sh-head .lg{width:56px;height:56px;font-size:26px;background:rgba(255,255,255,.22)}.mp-c .sh-head .lg.im{background:#fff}
+.mp-c .sh-head h2{margin:0;font-size:22px}.mp-c .sh-head small{opacity:.85}
+.mp-c .sh-body{padding:20px 22px 0}
+.mp-c .acc{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:14px 16px;background:var(--soft);border-radius:16px}
+.mp-c .acc small{display:block;color:var(--mute)}.mp-c .acc strong{display:inline-block;direction:ltr;font-size:22px;letter-spacing:1px}
+.mp-c .btn{width:100%;margin-top:6px;padding:14px;cursor:pointer;border:0;border-radius:14px;font-size:17px;font-weight:800;transition:transform .15s}
+.mp-c .btn:active{transform:scale(.97)}.mp-c .main{background:var(--c,var(--ink));color:#fff}.mp-c .ghost{background:none;border:1px solid var(--line)}
+.mp-c .copy{padding:8px 14px;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px}.mp-c .copy.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+/* لوحة التحكم */
+@media (max-width:380px){.mp-c .grid{gap:8px}.mp-c .wallet b{font-size:13px}.mp-c .wallet .lg{width:46px;height:46px}.mp-c .foot-free b{font-size:12px}.mp-c .foot-free small{font-size:9px}.mp-c .sc{width:38px}.mp-c .badge small{display:none}.mp-c .foot-app b{font-size:13px}}
+
+/* ---------- التذييل (تحميل التطبيق) ---------- */
+.mp-c .foot{flex:none;position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin:0 -16px;padding:12px 8px 12px 4px;color:#fff;text-align:start}
+.mp-c .foot-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:22px 22px 0 0;background:#1e4496}
+.mp-c .foot-bg::before,.mp-c .foot-bg::after{content:"";position:absolute;border-radius:50%;border:12px solid var(--accent)}
+.mp-c .foot-bg::before{left:-46px;bottom:-62px;width:130px;height:130px}
+.mp-c .foot-bg::after{right:-52px;bottom:-70px;width:120px;height:120px;opacity:.9}
+.mp-c .foot-free{flex:none;display:flex;align-items:center;gap:8px}
+.mp-c .foot-free b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.mp-c .foot-free small{display:block;font-size:11px;opacity:.85}
+.mp-c .sc{width:46px;height:auto;flex:none}
+.mp-c .foot-sep{flex:none;width:1px;align-self:stretch;background:rgba(255,255,255,.55);margin:4px 0}
+.mp-c .foot-app{flex:1;min-width:0}
+.mp-c .foot-app b{display:block;font-size:16px;font-weight:800;line-height:1.2}
+.mp-c .foot-app p{margin:2px 0 8px;font-size:12px;opacity:.9}
+.mp-c .badges{display:flex;gap:6px;flex-wrap:wrap}
+.mp-c .badge{display:flex;align-items:center;gap:5px;padding:4px 7px;background:#000;border:1px solid #777;border-radius:8px;color:#fff;text-decoration:none;line-height:1.05;transition:transform .2s}
+.mp-c .badge:active{transform:scale(.94)}
+.mp-c .badge svg{width:15px;height:15px;flex:none}
+.mp-c .badge span{font-size:11px;font-weight:800;direction:ltr;text-align:start}
+.mp-c .badge small{display:block;font-size:7px;font-weight:400;opacity:.85}
+.mp-c .foot-phone{position:relative;flex:none;width:64px;height:100px;margin-top:-26px}
+.mp-c .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 100%;will-change:transform;animation:mp-floaty 3s ease-in-out infinite}
+.mp-c .dash{position:absolute;width:14px;height:3.5px;border-radius:3px;background:var(--accent);animation:mp-blink 1.6s ease-in-out infinite}
+.mp-c .dash.d1{right:-12px;top:12px;transform:rotate(-55deg)}
+.mp-c .dash.d2{right:-14px;top:34px;transform:rotate(-20deg);animation-delay:.3s}
+.mp-c .dash.d3{left:-10px;top:52px;transform:rotate(35deg);animation-delay:.6s}
+.mp-c .sc .ride{animation:mp-ride 1.2s ease-in-out infinite}
+.mp-c .sc .speed{animation:mp-speed 1s linear infinite}
+@keyframes mp-floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes mp-blink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes mp-ride{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}}
+@keyframes mp-speed{0%{transform:translateX(6px);opacity:0}40%{opacity:1}100%{transform:translateX(-7px);opacity:0}}
+
+/* تنسيق لوحة التحكم (admin.html) */
+.mp-a .adm{max-width:760px;margin:0 auto;padding:20px 16px 60px;text-align:start}
+.mp-a .adm h1{font-size:26px;margin:0 0 4px}.mp-a .adm h2{font-size:19px;margin:0 0 12px}
+.mp-a .pn{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;box-shadow:var(--shadow)}
+.mp-a .tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.mp-a .b{padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:500}
+.mp-a .b.p{background:var(--ink);color:#fff;border-color:var(--ink)}.mp-a .b.d{color:#b91c1c}
+.mp-a .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}.mp-a .row:first-of-type{border-top:0}
+.mp-a .row .lg{width:46px;height:46px;font-size:20px;border-radius:12px}
+.mp-a .row .nfo{flex:1;min-width:120px}.mp-a .row .nfo small{display:block;color:var(--mute);direction:ltr;text-align:start}
+.mp-a .row.off{opacity:.55}
+.mp-a .chip{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;background:#dcfce7;color:#166534}.mp-a .off .chip{background:#fee2e2;color:#991b1b}
+.mp-a .fm{display:grid;gap:10px}.mp-a .fm label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.mp-a .fm input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.mp-a .fm input[type=color]{padding:2px;height:42px}
+.mp-a .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mp-a .qrbox{display:grid;place-items:center;padding:12px}.mp-a .qrbox img,.mp-a .qrbox canvas{background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
+.mp-a .note{color:var(--mute);font-size:14px;line-height:1.7}
+@media print{.mp-a .adm>*:not(.printable){display:none}}
+.mp-a .fm select,.mp-a .inp{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.mp-a .inp{flex:1;min-width:140px}
+.mp-a .row.sel{background:var(--soft);border-radius:12px;padding-inline:8px}
+.mp-a .b:disabled{opacity:.45;cursor:not-allowed}
+.mp-a .modal{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:20px 14px;overflow:auto;background:rgba(10,15,30,.55)}
+.mp-a .modal .pn{width:100%;max-width:520px;margin:auto 0}
+
+/* ---------- ضبط الجوال ---------- */
+.mp-a,.mp-a{overflow-x:hidden}
+.mp-a .adm{padding:14px 12px 60px}
+.mp-a .pn{padding:14px}
+.mp-a .fm input,.mp-a .fm select,.mp-a .inp{font-size:16px;min-width:0;width:100%}
+.mp-a .inp{flex:1 1 100%;width:auto}
+.mp-a .row{gap:8px}
+.mp-a .row .nfo{flex:1;min-width:0}
+.mp-a .acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%}
+.mp-a .acts .b{flex:1 1 auto;padding:8px 6px;font-size:13px;text-align:center}
+.mp-a .acts .chip{flex:none}
+.mp-a .tools .b{flex:1 1 auto;text-align:center}
+.mp-a .tools .inp{flex:1 1 100%}
+.mp-a .qrbox svg{display:block;width:min(240px,100%);height:auto;background:#fff;border-radius:12px;border:1px solid var(--line)}
+@media (max-width:520px){.mp-a .two{grid-template-columns:1fr}.mp-a .adm h1{font-size:22px}.mp-a .modal{padding:10px}.mp-a .modal .pn{padding:12px}}
+
+/* ---------- الدخول وشريط الحفظ ---------- */
+.mp-a .login{max-width:420px;padding-top:12vh}
+.mp-a .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mp-a .err{color:#b91c1c;font-size:14px;font-weight:500}.mp-a .okm{color:#166534;font-size:14px;font-weight:500}
+.mp-a .savebar{position:sticky;bottom:10px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin-top:16px;background:var(--card);border:1px solid var(--accent);border-radius:14px;box-shadow:var(--shadow)}
+.mp-a .b.p:disabled{background:var(--mute);border-color:var(--mute)}
+
+/* ===== تكامل مع Next.js: الصفحة تغطي الشاشة وتعزل نفسها عن تنسيق الموقع ===== */
+.mp{direction:rtl;text-align:start;line-height:normal}
+.mp-c{position:fixed;inset:0;z-index:50;overflow:hidden}
+.mp-a{position:fixed;inset:0;z-index:50;overflow-y:auto;overflow-x:hidden}
+@media print{.mp-a{position:static;overflow:visible}}
